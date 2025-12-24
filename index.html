@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regalo para mi Novia</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Fondo */
+        #background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            background-color: white;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .progress {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 50px;
+        }
+
+        .progress-dot {
+            height: 8px;
+            width: 8px;
+            background: #d1d5db;
+            border-radius: 999px;
+            transition: all 0.3s;
+        }
+
+        .progress-dot.active {
+            width: 48px;
+            background: #1f2937;
+        }
+
+        .content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+        }
+
+        .speech-bubble {
+            position: relative;
+            background: white;
+            border: 2px solid #1f2937;
+            border-radius: 24px;
+            padding: 32px;
+            max-width: 600px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            margin-top: 300px;
+        }
+
+        .speech-bubble::before {
+            content: "";
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-bottom: 16px solid #1f2937;
+        }
+
+        .speech-bubble p {
+            font-size: 18px;
+            color: #1f2937;
+            line-height: 1.7;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+        }
+
+        button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:not(:disabled) {
+            background: #1f2937;
+            color: white;
+        }
+
+        button:not(:disabled):hover {
+            background: #374151;
+        }
+
+        button:disabled {
+            background: #d1d5db;
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .page-counter {
+            text-align: center;
+            margin-top: 24px;
+            color: #6b7280;
+            font-size: 14px;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.8);
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+
+        .counter-wrapper {
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            #background {
+                background-size: contain;
+                background-position: center top;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .speech-bubble {
+                margin-top: 220px;
+                padding: 24px;
+            }
+
+            .speech-bubble p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="background"></div>
+
+    <div class="container">
+
+        <div class="progress">
+            <div class="progress-dot active" id="dot0"></div>
+            <div class="progress-dot" id="dot1"></div>
+            <div class="progress-dot" id="dot2"></div>
+            <div class="progress-dot" id="dot3"></div>
+        </div>
+
+        <div class="content">
+            <div class="speech-bubble" id="bubble0">
+                <p>¡Ho Ho Ho! Hola querida clarita!</p>
+            </div>
+
+            <div class="speech-bubble hidden" id="bubble1">
+                <p>Este año te traigo un regalo muuuuuy especial! Y no es una canica... Es algo mucho mejor...</p>
+            </div>
+
+            <div class="speech-bubble hidden" id="bubble2">
+                <p>¿Te imaginas qué es?</p>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button id="prevBtn" disabled>← Anterior</button>
+            <button id="nextBtn">Siguiente →</button>
+        </div>
+
+        <div class="counter-wrapper">
+            <div class="page-counter" id="counter">1 / 4</div>
+        </div>
+
+    </div>
+
+    <script>
+        var currentPage = 0;
+        var totalPages = 4;
+        var backgrounds = ['1.gif', '2.png', '3.png', '4.png'];
+
+        var prevBtn = document.getElementById('prevBtn');
+        var nextBtn = document.getElementById('nextBtn');
+        var counter = document.getElementById('counter');
+        var background = document.getElementById('background');
+
+        function updatePage() {
+            background.style.backgroundImage = 'url(' + backgrounds[currentPage] + ')';
+
+            if (currentPage === 3 && window.innerWidth <= 768) {
+                background.style.backgroundSize = 'contain';
+                background.style.backgroundPosition = 'center top';
+                background.style.backgroundColor = '#e2dadc';
+            } else {
+                background.style.backgroundSize = 'cover';
+                background.style.backgroundPosition = 'center';
+                background.style.backgroundColor = 'white';
+            }
+
+            for (var i = 0; i < totalPages; i++) {
+                document.getElementById('dot' + i).classList.toggle('active', i === currentPage);
+            }
+
+            for (var i = 0; i < 3; i++) {
+                document.getElementById('bubble' + i).classList.toggle('hidden', i !== currentPage);
+            }
+
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage === totalPages - 1;
+
+            counter.textContent = (currentPage + 1) + ' / ' + totalPages;
+        }
+
+        prevBtn.addEventListener('click', function () {
+            if (currentPage > 0) {
+                currentPage--;
+                updatePage();
+            }
+        });
+
+        nextBtn.addEventListener('click', function () {
+            if (currentPage < totalPages - 1) {
+                currentPage++;
+                updatePage();
+            }
+        });
+
+        window.addEventListener('resize', updatePage);
+
+        updatePage();
+    </script>
+
+</body>
+</html>
